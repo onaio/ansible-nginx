@@ -13,6 +13,10 @@ def test_nginx_service(host):
     assert nginx.is_enabled
 
 
+def test_nginx_config_is_valid(host):
+    assert host.run("nginx -t").rc == 0
+
+
 def test_packages(host):
     pkg = host.package("nginx")
 

@@ -1,0 +1,10 @@
+---
+# The production profile would need FQCN and task-name rewrites across every task file and renamed handlers.
+profile: min
+exclude_paths:
+  - .github/
+mock_roles:
+  - ANXS.hostname
+  - ANXS.build-essential
+  - ANXS.perl
+  - ANXS.monit

@@ -4,25 +4,9 @@ dependency:
 driver:
   name: docker
 platforms:
-  - name: nginx-install-only-ubuntu-22.04
-    image: geerlingguy/docker-ubuntu2204-ansible:latest
-    command: ${MOLECULE_DOCKER_COMMAND:-""}
-    privileged: true
-    pre_build_image: true
-    cgroupns_mode: host
-    volumes:
-      - /sys/fs/cgroup:/sys/fs/cgroup:rw
-  - name: nginx-install-only-ubuntu-24.04
-    image: geerlingguy/docker-ubuntu2404-ansible:latest
-    command: ${MOLECULE_DOCKER_COMMAND:-""}
-    privileged: true
-    pre_build_image: true
-    cgroupns_mode: host
-    volumes:
-      - /sys/fs/cgroup:/sys/fs/cgroup:rw
-  - name: nginx-install-only-ubuntu-26.04
-    image: geerlingguy/docker-ubuntu2604-ansible:latest
-    command: ${MOLECULE_DOCKER_COMMAND:-""}
+  - name: nginx-install-only-${MOLECULE_DISTRO:-ubuntu2204}
+    image: geerlingguy/docker-${MOLECULE_DISTRO:-ubuntu2204}-ansible:latest
+    command: /lib/systemd/systemd
     privileged: true
     pre_build_image: true
     cgroupns_mode: host
