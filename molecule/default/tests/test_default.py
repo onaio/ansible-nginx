@@ -89,6 +89,22 @@ def test_copied_files(host):
     assert keyFile.is_symlink
 
 
+def test_unmanaged_ssl_files_are_untouched(host):
+    assert host.file("/etc/nginx/ssl/tests/example3.org").is_symlink
+    certDir = host.file("/srv/certs/example3.org")
+    assert certDir.user == "nobody"
+    assert certDir.mode == 0o755
+
+    for name in ("certificate.pem", "key.pem"):
+        sslFile = host.file("/srv/certs/example3.org/" + name)
+        assert sslFile.user == "nobody"
+        assert sslFile.mode == 0o644
+
+    sslCnf = host.file("/etc/nginx/example3.org.conf")
+    certPath = "/etc/nginx/ssl/tests/example3.org/certificate.pem;"
+    assert certPath in sslCnf.content_string
+
+
 def test_basic_auth_files(host):
     pwFile = host.file("/tmp/etc/nginx/.htpasswd")
     assert pwFile.exists

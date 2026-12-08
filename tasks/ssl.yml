@@ -18,6 +18,7 @@
       owner: root
       group: root
       mode: 0700
+    when: site.server.ssl.manage_files | default(true) | bool
 
   - name: Copy SSL certificate
     copy:
@@ -27,7 +28,9 @@
       remote_src: "{{ site.server.ssl.remote_src | default('no') }}"
     notify:
       - restart nginx
-    when: site.server.ssl.create_symlink is not defined or site.server.ssl.create_symlink == false
+    when:
+      - site.server.ssl.manage_files | default(true) | bool
+      - site.server.ssl.create_symlink is not defined or site.server.ssl.create_symlink == false
 
   - name: Copy SSL key
     copy:
@@ -37,7 +40,9 @@
       remote_src: "{{ site.server.ssl.remote_src | default('no') }}"
     notify:
       - restart nginx
-    when: site.server.ssl.create_symlink is not defined or site.server.ssl.create_symlink == false
+    when:
+      - site.server.ssl.manage_files | default(true) | bool
+      - site.server.ssl.create_symlink is not defined or site.server.ssl.create_symlink == false
 
   - name: Create SSL certificate symlink
     file:
@@ -47,7 +52,9 @@
       force: true
     notify:
       - restart nginx
-    when: site.server.ssl.create_symlink is defined and site.server.ssl.create_symlink == true
+    when:
+      - site.server.ssl.manage_files | default(true) | bool
+      - site.server.ssl.create_symlink is defined and site.server.ssl.create_symlink == true
 
   - name: Create SSL key symlink
     file:
@@ -57,7 +64,9 @@
       force: true
     notify:
       - restart nginx
-    when: site.server.ssl.create_symlink is defined and site.server.ssl.create_symlink == true
+    when:
+      - site.server.ssl.manage_files | default(true) | bool
+      - site.server.ssl.create_symlink is defined and site.server.ssl.create_symlink == true
 
   - name: Add certificate passphrase to SSL passphrases file
     lineinfile:

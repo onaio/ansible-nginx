@@ -289,6 +289,18 @@ ssl:
   ssl_passphrase: "mypassphrase"
 ```
 
+###### SSL files managed outside the role
+Set `manage_files: false` in a site's `ssl` object when its certificate and key are already in `nginx_ssl_dir` and something else renews them. The role then leaves that directory and its files alone, and only writes the SSL configuration that points at them. The default is `true`.
+
+```yml
+ssl:
+  enabled: true
+  manage_files: false
+  cert: "fullchain.pem"
+  key: "privkey.pem"
+  conf: "example.org.conf"
+```
+
 ###### naxsi module
 - `nginx_naxsi_version` - version of the naxsi module
 
