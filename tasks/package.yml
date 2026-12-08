@@ -7,6 +7,7 @@
   apt:
     name:
       - python3-pycurl
+      - python3-debian
       - dirmngr
       - gnupg
       - wget
@@ -24,10 +25,27 @@
     dest: /etc/apt/keyrings/nginx.asc
     mode: "0644"
 
+- name: Nginx | Remove the one-line repository file left by apt_repository
+  file:
+    path: "/etc/apt/sources.list.d/{{ item }}"
+    state: absent
+  loop:
+    - nginx_org_packages_ubuntu_.list
+    - nginx_org_packages_ubuntu.list
+
 - name: Add Nginx APT repository
-  apt_repository:
-    repo: "deb [signed-by=/etc/apt/keyrings/nginx.asc] https://nginx.org/packages/ubuntu/ {{ ubuntu_release }} nginx"
+  deb822_repository:
+    name: nginx
+    types: deb
+    uris: https://nginx.org/packages/ubuntu/
+    suites: "{{ ubuntu_release }}"
+    components: nginx
+    signed_by: /etc/apt/keyrings/nginx.asc
     state: present
+  register: nginx_repository
+  failed_when:
+    - nginx_repository is failed
+    - not (ansible_check_mode and 'must be installed to use check mode' in (nginx_repository.msg | default('')))
 
 - name: Update apt cache
   apt:
