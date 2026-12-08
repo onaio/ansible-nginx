@@ -2,10 +2,10 @@
 # file: nginx/defaults/main.yml
 
 
-nginx_install_method: "{{ 'package' if ansible_distribution_version is version('22.04', '>=') else 'source' }}"
+nginx_install_method: "{{ 'package' if ansible_facts['distribution_version'] is version('22.04', '>=') else 'source' }}"
 nginx_source_version: "1.25.2"
 nginx: "nginx"
-ubuntu_release: "{{ ansible_distribution_release }}"
+ubuntu_release: "{{ ansible_facts['distribution_release'] }}"
 nginx_install_only: false
 
 # Install the uwsgi_params file (needed when serving a uWSGI app, e.g. sites

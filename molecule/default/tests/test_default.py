@@ -24,6 +24,16 @@ def test_packages(host):
     # assert pkg.version.startswith("")
 
 
+def test_nginx_repository_is_deb822(host):
+    sources = host.file("/etc/apt/sources.list.d/nginx.sources")
+
+    assert sources.exists
+    assert "URIs: https://nginx.org/packages/ubuntu/" in sources.content_string
+    assert "Signed-By: /etc/apt/keyrings/nginx.asc" in sources.content_string
+    assert not host.file(
+        "/etc/apt/sources.list.d/nginx_org_packages_ubuntu_.list").exists
+
+
 def test_deployed_site(host):
     assert host.socket("tcp://0.0.0.0:80").is_listening
 
