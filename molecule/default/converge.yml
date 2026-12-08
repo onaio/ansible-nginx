@@ -19,6 +19,31 @@
       with_items:
         - certificate.pem
         - key.pem
+    - name: Create a certificate directory that is renewed outside the role
+      file:
+        path: /srv/certs/example3.org
+        state: directory
+        owner: nobody
+        mode: "0755"
+    - name: Place externally managed ssl files
+      copy:
+        src: "{{ item }}"
+        dest: "/srv/certs/example3.org/{{ item }}"
+        owner: nobody
+        mode: "0644"
+      with_items:
+        - certificate.pem
+        - key.pem
+    - name: Create the parent of the per-site ssl directories
+      file:
+        path: /etc/nginx/ssl/tests
+        state: directory
+        mode: "0755"
+    - name: Link the site's ssl directory to the externally renewed one
+      file:
+        src: /srv/certs/example3.org
+        dest: /etc/nginx/ssl/tests/example3.org
+        state: link
   roles:
     - role: ansible-nginx
       nginx_uwsgi_app: true
@@ -86,3 +111,16 @@
               name: "/"
               try_files: "$uri $uri/ /index.html"
               sendfile: "on"
+        - server:
+            name: baz
+            listen: 443
+            server_name: example3.org
+            ssl:
+              enabled: true
+              manage_files: false
+              cert: "certificate.pem"
+              key: "key.pem"
+              conf: "example3.org.conf"
+            location1:
+              name: "/"
+              try_files: "$uri $uri/ /index.html"
