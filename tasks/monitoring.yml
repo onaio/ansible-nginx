@@ -2,14 +2,14 @@
 - name: Include Monitoring
   template:
     src: monitoring.conf.j2
-    dest: /etc/nginx/conf.d/monitoring.conf
+    dest: "{{ nginx_dir }}/conf.d/monitoring.conf"
     mode: 0644
   when: nginx_enable_monitoring | default(false) | bool
   notify: reload nginx
 
 - name: Remove Monitoring when disabled
   file:
-    path: /etc/nginx/conf.d/monitoring.conf
+    path: "{{ nginx_dir }}/conf.d/monitoring.conf"
     state: absent
   when: not (nginx_enable_monitoring | default(false) | bool)
   notify: reload nginx
