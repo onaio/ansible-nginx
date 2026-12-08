@@ -236,7 +236,7 @@ You can then use a generate password file in your site configuration using the `
 ##### Modules
 
 ###### Monitoring
-- `nginx_enable_monitoring` - Whether or not to enable nginx status page that is used for monitoring. Default is `true`. When `false`, the role removes `/etc/nginx/conf.d/monitoring.conf`.
+- `nginx_enable_monitoring` - Whether or not to enable nginx status page that is used for monitoring. Default is `true`. When `false`, the role removes `{{ nginx_dir }}/conf.d/monitoring.conf`.
 - `nginx_status_endpoint` - url endpoint for the nginx status page. default is `"status"` which will allw you to access the status page when you load http://127.0.0.1/status
 
 ###### gzip module
