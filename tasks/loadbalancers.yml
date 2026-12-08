@@ -1,7 +1,7 @@
 ---
-- name: Make sure /etc/nginx/conf.d Exists
+- name: Make sure the conf.d directory exists
   file:
-    path: /etc/nginx/conf.d
+    path: "{{ nginx_dir }}/conf.d"
     state: directory
     owner: root
     group: root
@@ -10,6 +10,6 @@
 - name: Copy over the load balancer config
   template:
     src: load-balancer.conf.j2
-    dest: /etc/nginx/conf.d/load-balancer-{{ item.upstream_name }}.conf
+    dest: "{{ nginx_dir }}/conf.d/load-balancer-{{ item.upstream_name }}.conf"
     mode: 0644
   with_items: "{{ nginx_loadbalancers }}"
