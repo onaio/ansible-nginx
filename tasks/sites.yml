@@ -28,6 +28,11 @@
   notify:
     - reload nginx
   when: nginx_enabled_sites|lower != 'none'
+  # In check mode, the template above does not write the file in sites-available.
+  failed_when:
+    - enable_site is failed
+    - not (ansible_check_mode and 'does not exist' in (enable_site.msg | default('')))
+  register: enable_site
 
 - name: Nginx | Disable sites
   file:
