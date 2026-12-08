@@ -13,7 +13,7 @@ server {
 {% endif %}
 {% endif %}
 {% if k.find('location') == -1 and k == 'ssl' and v['enabled'] %}
-  include /etc/nginx/{{ v['conf'] }};
+  include {{ nginx_dir }}/{{ v['conf'] }};
 {% endif %}
 {% endfor %}
 
