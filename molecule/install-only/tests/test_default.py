@@ -96,3 +96,7 @@ def test_uwsgi_params(host):
     uwsgi = host.file("/etc/nginx/uwsgi_params")
     assert uwsgi.exists
     assert uwsgi.is_file
+
+
+def test_enabled_monitoring_config_is_present(host):
+    assert host.file("/etc/nginx/conf.d/monitoring.conf").is_file

@@ -2,6 +2,16 @@
 - name: Converge
   hosts: all
   pre_tasks:
+    - name: Create the nginx conf.d directory
+      file:
+        path: /etc/nginx/conf.d
+        state: directory
+        mode: "0755"
+    - name: Leave a monitoring config from an earlier run
+      copy:
+        content: "# stale\n"
+        dest: /etc/nginx/conf.d/monitoring.conf
+        mode: "0644"
     - name: Copy the test ssl files
       copy:
         src: "{{ item }}"
@@ -12,6 +22,7 @@
   roles:
     - role: ansible-nginx
       nginx_uwsgi_app: true
+      nginx_enable_monitoring: false
       nginx_ssl_dir: "{{ nginx_dir }}/ssl/tests/{{ site.server.server_name }}"
       nginx_access_logs:
         - name: "example_com_access_format"

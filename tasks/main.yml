@@ -14,4 +14,3 @@
 - include_tasks: monit.yml
   when: monit_protection is defined and monit_protection == true
 - include_tasks: monitoring.yml
-  when: nginx_enable_monitoring is defined and nginx_enable_monitoring == true
